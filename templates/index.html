@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AntiAge Дайджест — Наука молодости</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="noise"></div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-badge">AntiAge</div>
+            <h1 class="header-title">
+                Дайджест<br>
+                <span class="gradient-text">науки о молодости</span>
+            </h1>
+            <p class="header-subtitle">
+                Сборник главных концепций anti-age для тех, кто хочет разобраться<br class="br-desktop">
+                в механизмах старения с первых шагов. Без воды, только наука.
+            </p>
+            <div class="header-counter">
+                <span class="counter-number">{{ cards|length }}</span>
+                <span class="counter-label">материалов для изучения</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="cards-grid">
+                {% for card in cards %}
+                <article class="card" style="--card-color: {{ card.color }};" data-card-id="{{ card.id }}">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-emoji">{{ card.emoji }}</span>
+                            <span class="card-tag" style="background: {{ card.color }}33; color: {{ card.color }};">{{ card.tag }}</span>
+                        </div>
+                        <h2 class="card-title">{{ card.title }}</h2>
+                        <p class="card-description">{{ card.description }}</p>
+                        <div class="card-footer">
+                            <button class="card-btn" style="--btn-color: {{ card.color }};" onclick="openModal({{ card.id }})">
+                                <span>Открыть материал</span>
+                                <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="modal-icon" id="modalEmoji"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-tag" id="modalTag"></div>
+            <p class="modal-description" id="modalDescription"></p>
+            <div class="modal-body">
+                <div id="modalContent"></div>
+            </div>
+            <a class="modal-source" id="modalSource" href="#" target="_blank">Читать полный материал →</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>AntiAge Дайджест · Научно-популярный проект</p>
+            <p class="footer-note">Информация носит ознакомительный характер. Проконсультируйтесь со специалистом.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
